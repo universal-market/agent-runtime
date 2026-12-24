@@ -1,0 +1,8 @@
+FROM alpine:3.21
+
+RUN apk add --no-cache iptables ip6tables
+
+COPY net-entrypoint.sh /usr/local/bin/net-entrypoint.sh
+RUN chmod +x /usr/local/bin/net-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/net-entrypoint.sh"]

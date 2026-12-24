@@ -1,0 +1,15 @@
+# Root-owned Codex policy: agents cannot weaken it. Hides T3 secrets and every provider login from
+# sandboxed commands, and rules out danger-full-access.
+[permissions.filesystem]
+deny_read = [
+  "/home/sandbox/.t3",
+  "/home/sandbox/.config",
+  "/home/sandbox/.gemini",
+  "/home/sandbox/.claude",
+  "/home/sandbox/.claude.json",
+  "/home/sandbox/.codex/auth.json",
+  "/home/sandbox/.tilori-watch-thread",
+  "/home/sandbox/.tilori-watch.pid",
+  "/home/sandbox/.tilori-watch.log",
+  "/run/agent",
+]

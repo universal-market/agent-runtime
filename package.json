@@ -1,0 +1,19 @@
+{
+  "name": "@universal-market/agent-runtime",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight Docker sandbox launcher for T3 Code + Tilori agents.",
+  "bin": {
+    "agent-sandbox": "./bin/agent-sandbox"
+  },
+  "scripts": {
+    "check": "tsc --noEmit && bun test",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.10",
+    "typescript": "^5.8.3"
+  },
+  "license": "MIT"
+}

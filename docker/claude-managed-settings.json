@@ -1,0 +1,44 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": true,
+    "enableWeakerNestedSandbox": true,
+    "network": {
+      "allowedDomains": ["127.0.0.2"],
+      "deniedDomains": ["127.0.0.1", "localhost"]
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Read(//home/sandbox/.t3/**)",
+      "Read(//home/sandbox/.config/**)",
+      "Read(//home/sandbox/.gemini/**)",
+      "Read(//home/sandbox/.codex/**)",
+      "Read(//home/sandbox/.claude/.credentials.json)",
+      "Read(//home/sandbox/.claude.json)",
+      "Read(//home/sandbox/.tilori-watch-thread)",
+      "Read(//home/sandbox/.tilori-watch.pid)",
+      "Read(//home/sandbox/.tilori-watch.log)",
+      "Read(//run/agent/**)",
+      "Edit(//home/sandbox/.t3/**)",
+      "Edit(//home/sandbox/.config/**)",
+      "Edit(//home/sandbox/.gemini/**)",
+      "Edit(//home/sandbox/.codex/**)",
+      "Edit(//home/sandbox/.claude/.credentials.json)",
+      "Edit(//home/sandbox/.claude/settings.json)",
+      "Edit(//home/sandbox/.claude.json)",
+      "Edit(//home/sandbox/.bashrc)",
+      "Edit(//home/sandbox/.profile)",
+      "Edit(//home/sandbox/.gitconfig.sandbox)",
+      "Edit(//home/sandbox/.gitconfig.claude)",
+      "Edit(//home/sandbox/.tilori-watch-thread)",
+      "Edit(//home/sandbox/.tilori-watch.pid)",
+      "Edit(//home/sandbox/.tilori-watch.log)",
+      "Edit(//home/sandbox/workspace/.agents/**)",
+      "Edit(//run/agent/**)",
+      "mcp__t3-code__*"
+    ]
+  }
+}
