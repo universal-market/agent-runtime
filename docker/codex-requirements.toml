@@ -13,3 +13,9 @@ deny_read = [
   "/home/sandbox/.tilori-watch.log",
   "/run/agent",
 ]
+
+# Apps and plugins come from the ChatGPT account Codex is signed in with, and act as its owner.
+[features]
+apps = false
+plugins = false
+remote_plugin = false

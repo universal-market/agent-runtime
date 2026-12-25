@@ -11,7 +11,8 @@ Each sandbox runs an unmodified `t3 serve` instance and one or more providers (`
    - **Host-injected Tilori & GitHub credentials**: real Tilori agent keys, stream tickets, and optional GitHub PATs stay on the host (`src/proxy.ts`) and never enter the container.
 2. **Inner native provider OS sandbox** (unlocked via minimal user-namespace seccomp profile):
    - Runs workspace commands unattended (`defaultRuntimeMode = "auto"`) inside nested Linux mount/PID/net namespaces — hiding provider credentials, `.t3/userdata/secrets/`, `/run/agent/t3-rev.sock`, and parent processes (`t3`, `agy`, `socat`) from the agent's shell and file tools.
-   - Claude: rules live in root-owned `/etc/claude-code/managed-settings.json`, and commands cannot be rerun outside the Bash sandbox. That sandbox cannot reach the container's `127.0.0.1`, so `docker/github-bridge.mjs` exposes only the GitHub proxy routes on `127.0.0.2:8181`. Other hosts must be declared per command and pass Claude's auto-mode review. Connectors on the signed-in Claude account (Gmail, Linear, Tilori and so on) are turned off, because they would act as the account owner.
+   - Account connectors are off: Claude connectors and Codex apps/plugins (Gmail, Drive, GitHub and so on) would act as the owner of the signed-in account, so root-owned policy disables them. Antigravity loads MCP servers only from local config. The login itself stays in the sandbox, so prefer a dedicated account with nothing connected to it.
+   - Claude: rules live in root-owned `/etc/claude-code/managed-settings.json`, and commands cannot be rerun outside the Bash sandbox. That sandbox cannot reach the container's `127.0.0.1`, so `docker/github-bridge.mjs` exposes only the GitHub proxy routes on `127.0.0.2:8181`. Other hosts must be declared per command and pass Claude's auto-mode review.
 
 ## Requirements
 
