@@ -23,3 +23,11 @@ test("sandboxed Antigravity cannot use the plugins of the account it is signed i
     "COPY antigravity-admin-settings.json /etc/antigravity/admin_settings.json",
   );
 });
+
+test("no provider can use T3 Code's own tools", () => {
+  const read = (f: string) => fs.readFileSync(path.join(import.meta.dir, "..", "docker", f), "utf8");
+  const codex = Bun.TOML.parse(read("codex-requirements.toml")) as { mcp_servers: Record<string, unknown> };
+  expect(Object.keys(codex.mcp_servers)).toEqual(["tilori-t3"]);
+  expect(JSON.parse(read("claude-managed-settings.json")).permissions.deny).toContain("mcp__t3-code__*");
+  expect(read("Dockerfile")).toContain("mcp(t3-code/*)");
+});

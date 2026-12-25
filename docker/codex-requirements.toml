@@ -19,3 +19,8 @@ deny_read = [
 apps = false
 plugins = false
 remote_plugin = false
+
+# The only tool server Codex may use. Leaves out T3 Code's own (threads, delegation, settings), which the
+# other providers deny too. Add an entry here to allow another server.
+[mcp_servers.tilori-t3.identity]
+command = "/usr/local/bin/tilori-t3"
