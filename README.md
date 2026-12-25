@@ -2,6 +2,8 @@
 
 Lightweight Docker sandbox launcher for isolated **T3 Code** + **Tilori** agents.
 
+> **API key or personal subscription?** For commercial use, your AI provider likely requires an API key rather than a personal subscription ([details](#provider-credentials--terms-of-service)). An API key is also safer: it isn't tied to your personal account. agent-runtime turns off the account connections we know about, such as email and file connectors, but we can't guarantee it blocks every way a personal subscription can reach your data.
+
 Each sandbox runs an unmodified `t3 serve` instance and one or more providers (`antigravity`, `claude`, `codex`) inside a two-layer hardened sandbox:
 
 1. **Outer Docker boundary** (`--read-only`, `--cap-drop ALL`, `no-new-privileges`, empty `/workspace`, root-owned `/etc/t3code/policy.json` locking `No links out` + the enabled providers):
