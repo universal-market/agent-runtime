@@ -271,6 +271,7 @@ function buildImage(providers: ProviderName[], opts: { t3Runtime?: string; tilor
     fs.copyFileSync(path.join(REPO_ROOT, "docker", "github-bridge.mjs"), path.join(ctxDir, "github-bridge.mjs"));
     fs.copyFileSync(path.join(REPO_ROOT, "docker", "claude-managed-settings.json"), path.join(ctxDir, "claude-managed-settings.json"));
     fs.copyFileSync(path.join(REPO_ROOT, "docker", "codex-requirements.toml"), path.join(ctxDir, "codex-requirements.toml"));
+    fs.copyFileSync(path.join(REPO_ROOT, "docker", "antigravity-admin-settings.json"), path.join(ctxDir, "antigravity-admin-settings.json"));
     fs.copyFileSync(path.join(REPO_ROOT, "docker", "provider-isolate.sh"), path.join(ctxDir, "provider-isolate.sh"));
 
     // Bundle tilori-t3 into a single standalone Bun module.

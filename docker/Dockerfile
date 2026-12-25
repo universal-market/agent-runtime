@@ -124,8 +124,9 @@ COPY github-bridge.mjs /opt/github-bridge.mjs
 # Root-owned on the --read-only rootfs, so agents cannot loosen them. Each provider reads only its own file.
 COPY claude-managed-settings.json /etc/claude-code/managed-settings.json
 COPY codex-requirements.toml /etc/codex/requirements.toml
-RUN chmod 755 /etc/claude-code /etc/codex \
-  && chmod 644 /etc/claude-code/managed-settings.json /etc/codex/requirements.toml
+COPY antigravity-admin-settings.json /etc/antigravity/admin_settings.json
+RUN chmod 755 /etc/claude-code /etc/codex /etc/antigravity \
+  && chmod 644 /etc/claude-code/managed-settings.json /etc/codex/requirements.toml /etc/antigravity/admin_settings.json
 RUN chmod 755 /opt/entrypoint.sh /usr/local/bin/provider-isolate
 
 # Install immutable root-owned T3 managed policy (lives on --read-only rootfs)
