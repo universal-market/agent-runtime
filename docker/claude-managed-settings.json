@@ -1,5 +1,13 @@
 {
   "disableClaudeAiConnectors": true,
+  "enableArtifact": false,
+  "disableRemoteControl": true,
+  "syncClaudeAiSkills": false,
+  "syncClaudeAiPlugins": false,
+  "agentPushNotifEnabled": false,
+  "allowManagedMcpServersOnly": true,
+  "allowedMcpServers": [{ "serverCommand": ["/usr/local/bin/tilori-t3", "mcp"] }],
+  "deniedMcpServers": [{ "serverName": "claude-artifacts" }, { "serverName": "claude-code-remote" }],
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
@@ -39,7 +47,17 @@
       "Edit(//home/sandbox/.tilori-watch.log)",
       "Edit(//home/sandbox/workspace/.agents/**)",
       "Edit(//run/agent/**)",
-      "mcp__t3-code__*"
+      "mcp__t3-code__*",
+      "mcp__claude-artifacts__*",
+      "mcp__claude-code-remote__*",
+      "Artifact",
+      "ListAgents",
+      "PushNotification",
+      "RemoteTrigger",
+      "SavePlugin",
+      "SendMessage",
+      "SendToProject",
+      "SendToProjectContext"
     ]
   }
 }

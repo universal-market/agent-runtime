@@ -31,3 +31,19 @@ test("no provider can use T3 Code's own tools", () => {
   expect(JSON.parse(read("claude-managed-settings.json")).permissions.deny).toContain("mcp__t3-code__*");
   expect(read("Dockerfile")).toContain("mcp(t3-code/*)");
 });
+
+test("sandboxed Claude cannot use other features tied to the signed-in account", () => {
+  const file = path.join(import.meta.dir, "..", "docker", "claude-managed-settings.json");
+  const settings = JSON.parse(fs.readFileSync(file, "utf8"));
+  expect(settings).toMatchObject({
+    enableArtifact: false,
+    disableRemoteControl: true,
+    syncClaudeAiSkills: false,
+    syncClaudeAiPlugins: false,
+    agentPushNotifEnabled: false,
+    allowManagedMcpServersOnly: true,
+    allowedMcpServers: [{ serverCommand: ["/usr/local/bin/tilori-t3", "mcp"] }],
+  });
+  for (const tool of ["Artifact", "ListAgents", "PushNotification", "RemoteTrigger", "SendMessage", "SendToProject", "mcp__claude-artifacts__*", "mcp__claude-code-remote__*"])
+    expect(settings.permissions.deny).toContain(tool);
+});
