@@ -105,6 +105,7 @@ Inside the sandbox:
 - Claude sandboxes use `127.0.0.2` instead of `127.0.0.1` in both URLs; prefer `$GITHUB_API_URL` over a hardcoded address.
 - Non-allowlisted repos, pushes (`git-receive-pack`), and non-GET API calls are denied on the host by default.
 - Passing `--github-write` enables non-`main`/`master` pushes plus an explicit allowlist of collaboration REST endpoints (issues, PRs, comments, reviews, labels) while continuing to block merges, `/git/refs/*`, `/contents/*`, and repo-admin mutations.
+- **Commit identity:** a sandbox with no global Git name or email starts with the host's `git config --global` values. Set them inside the sandbox to use different ones.
 - **Trust note:** `--github-from-gh` reuses your host `gh` OAuth token on the host proxy (acting under your GitHub username when writing). The token never enters the container, but for strictest defense-in-depth use `--github-token-file` with a repo-scoped fine-grained PAT or dedicated bot account.
 
 ## License

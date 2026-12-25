@@ -76,3 +76,21 @@ test("Claude gets the workspace instructions even when it is enabled later", () 
     fs.rmSync(dir, { recursive: true });
   }
 });
+
+test("the host Git identity is a default, not an override", () => {
+  const seed = read("entrypoint.sh").match(/if \[ -n "\$\{SANDBOX_GIT_NAME[\s\S]*?SANDBOX_GIT_EMAIL"\nfi\n/)![0];
+  const dir = fs.mkdtempSync(path.join(process.env.TMPDIR ?? "/tmp", "git-"));
+  const start = (name: string, email: string) => {
+    const env = { ...process.env, GIT_CONFIG_GLOBAL: path.join(dir, "config"), SANDBOX_GIT_NAME: name, SANDBOX_GIT_EMAIL: email };
+    expect(Bun.spawnSync(["bash", "-euo", "pipefail", "-c", seed], { env }).exitCode).toBe(0);
+    const get = (key: string) => Bun.spawnSync(["git", "config", "--global", key], { env }).stdout.toString().trim();
+    return [get("user.name"), get("user.email")];
+  };
+  try {
+    expect(start("", "")).toEqual(["", ""]);
+    expect(start("Host User", "host@example.com")).toEqual(["Host User", "host@example.com"]);
+    expect(start("Other", "other@example.com")).toEqual(["Host User", "host@example.com"]);
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
+});

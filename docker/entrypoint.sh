@@ -105,6 +105,14 @@ else
   rm -f /home/sandbox/.gitconfig.sandbox /home/sandbox/.gitconfig.claude
 fi
 
+# 2c. Commit as the host user unless this sandbox already has its own Git identity.
+if [ -n "${SANDBOX_GIT_NAME:-}" ] && ! git config --global user.name >/dev/null; then
+  git config --global user.name "$SANDBOX_GIT_NAME"
+fi
+if [ -n "${SANDBOX_GIT_EMAIL:-}" ] && ! git config --global user.email >/dev/null; then
+  git config --global user.email "$SANDBOX_GIT_EMAIL"
+fi
+
 # 3. Configure T3 Code settings (only the selected providers enabled).
 node -e '
   const fs = require("node:fs");

@@ -47,6 +47,10 @@ function commandExists(cmd: string): boolean {
   return spawnSync("which", [cmd], { stdio: "ignore" }).status === 0;
 }
 
+function hostGitConfig(key: string): string {
+  return spawnSync("git", ["config", "--global", key], { encoding: "utf8" }).stdout?.trim() ?? "";
+}
+
 function isProcessAlive(pid: number): boolean {
   try {
     process.kill(pid, 0);
@@ -614,6 +618,8 @@ async function cmdUp(args: string[]) {
       "-e", `TILORI_TRUST_SERVER=${tilori && tiloriTrustServer ? "1" : "0"}`,
       "-e", `GITHUB_PROXY_ENABLED=${github ? "1" : "0"}`,
       "-e", `GITHUB_PROXY_REPOS=${github ? github.repos.join(",") : ""}`,
+      "-e", `SANDBOX_GIT_NAME=${hostGitConfig("user.name")}`,
+      "-e", `SANDBOX_GIT_EMAIL=${hostGitConfig("user.email")}`,
       "-v", `${paths.runDir}:/run/agent:ro`,
       "-v", `${volumeName}:/home/sandbox`,
     ];
